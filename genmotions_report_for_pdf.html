@@ -1,0 +1,152 @@
+div>
+        
+        <h3>الجدول الزمني للإصلاح:</h3>
+        <table>
+            <tr>
+                <th>الفترة</th>
+                <th>الإصلاحات</th>
+                <th>المسؤولية</th>
+            </tr>
+            <tr>
+                <td><strong>اليوم</strong></td>
+                <td>تعطيل الأخطاء، رؤوس أمان</td>
+                <td>فريق التطوير</td>
+            </tr>
+            <tr>
+                <td><strong>الأسبوع 1</strong></td>
+                <td>Rate Limiting، CAPTCHA</td>
+                <td>فريق الأمن</td>
+            </tr>
+            <tr>
+                <td><strong>الأسبوع 2</strong></td>
+                <td>تحديث PHP، تأمين ملفات</td>
+                <td>فريق النظام</td>
+            </tr>
+            <tr>
+                <td><strong>الشهر 1</strong></td>
+                <td>فحص أمني شامل</td>
+                <td>مختص أمني</td>
+            </tr>
+            <tr>
+                <td><strong>الشهر 3</strong></td>
+                <td>نظام مراقبة، تدريب</td>
+                <td>الإدارة</td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- صفحة جديدة للتقييم النهائي -->
+    <div class="section page-break">
+        <h2 class="section-title">🎯 التقييم النهائي</h2>
+        
+        <table>
+            <tr>
+                <td width="40%"><strong>نقاط القوة:</strong></td>
+                <td><span class="rating rating-bad">2/10 ⭐⭐☆☆☆☆☆☆☆☆</span></td>
+            </tr>
+            <tr>
+                <td><strong>نقاط الضعف:</strong></td>
+                <td><span class="rating rating-bad">8/10 ⭐⭐⭐⭐⭐⭐⭐⭐☆☆</span></td>
+            </tr>
+            <tr>
+                <td><strong>مستوى الخطورة:</strong></td>
+                <td><span class="severity-badge severity-critical">عالي جداً</span></td>
+            </tr>
+            <tr>
+                <td><strong>تقييم الأمان:</strong></td>
+                <td><span class="rating rating-bad">4/10 ⭐⭐⭐⭐☆☆☆☆☆☆</span></td>
+            </tr>
+            <tr>
+                <td><strong>الجاهزية للإنتاج:</strong></td>
+                <td><span class="severity-badge severity-critical">غير جاهز</span></td>
+            </tr>
+        </table>
+        
+        <div style="background: #ffebee; padding: 20px; margin: 20px 0; border: 2px solid #c62828;">
+            <h3>🚨 الخلاصة النهائية:</h3>
+            <p><strong>genmotions.com يعاني من مشاكل أمنية حرجة تتطلب تدخلاً فورياً.</strong></p>
+            <p>المعلومات المسربة تعطي المهاجمين خريطة كاملة للنظام وتسهل هجمات الاختراق.</p>
+            <p>الإصلاحات الفورية مطلوبة لمنع الاختراق المحتمل وخسارة البيانات.</p>
+        </div>
+        
+        <h3>سيناريوهات الهجوم المحتملة:</h3>
+        <table>
+            <tr>
+                <th>السيناريو</th>
+                <th>الاحتمالية</th>
+                <th>التأثير</th>
+            </tr>
+            <tr>
+                <td>Directory Traversal Attack</td>
+                <td><span class="severity-badge severity-high">عالية</span></td>
+                <td>قراءة ملفات النظام</td>
+            </tr>
+            <tr>
+                <td>Brute Force Attack</td>
+                <td><span class="severity-badge severity-high">عالية</span></td>
+                <td>اختراق حسابات</td>
+            </tr>
+            <tr>
+                <td>XSS Attack</td>
+                <td><span class="severity-badge severity-medium">متوسطة</span></td>
+                <td>سرقة جلسات</td>
+            </tr>
+            <tr>
+                <td>استغلال ثغرات PHP</td>
+                <td><span class="severity-badge severity-medium">متوسطة</span></td>
+                <td>تنفيذ تعليمات</td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- تذييل التقرير -->
+    <div class="footer">
+        <p>🔒 <strong>تقرير فحص أمني - genmotions.com</strong></p>
+        <p>تم إنشاؤه تلقائياً بواسطة OpenClaw Security Assistant</p>
+        <p>التاريخ: 13 أبريل 2026 - الوقت: 20:13 UTC</p>
+        <p>📧 للأغراض الأمنية والتعليمية فقط</p>
+        <p style="margin-top: 10px; font-size: 8pt; color: #999;">
+            <strong>تعليمات الطباعة:</strong> اضغط Ctrl+P → اختر "Save as PDF" → احفظ باسم genmotions_security_report.pdf
+        </p>
+    </div>
+    
+    <!-- زر الطباعة -->
+    <div class="no-print" style="text-align: center; margin-top: 30px;">
+        <button onclick="window.print()" style="background: #4caf50; color: white; border: none; padding: 15px 30px; font-size: 16px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+            🖨️ اضغط هنا لطباعة التقرير كـ PDF
+        </button>
+        <p style="color: #666; margin-top: 10px; font-size: 14px;">
+            أو استخدم Ctrl+P مباشرة
+        </p>
+    </div>
+
+    <script>
+        // إضافة تاريخ ووقت التحديث
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('ar-EG');
+            
+            const timestamp = document.createElement('p');
+            timestamp.style.textAlign = 'center';
+            timestamp.style.color = '#666';
+            timestamp.style.fontSize = '9pt';
+            timestamp.style.marginTop = '5px';
+            timestamp.textContent = `🕒 تم إنشاء التقرير: ${dateStr} الساعة ${timeStr}`;
+            
+            document.querySelector('.footer').appendChild(timestamp);
+        });
+        
+        // تحسين الطباعة
+        window.addEventListener('beforeprint', function() {
+            document.querySelectorAll('.no-print').forEach(el => {
+                el.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

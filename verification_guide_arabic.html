@@ -1,0 +1,301 @@
+صفح (الأسهل)</h4>
+                <p><strong>1. افتح متصفحك</strong> (Chrome, Firefox, etc.)</p>
+                <p><strong>2. اذهب إلى الرابط:</strong></p>
+                <div class="code-block">https://genmotions.com/this-page-does-not-exist-12345.php</div>
+                
+                <p><strong>3. انظر إلى الصفحة:</strong></p>
+                <div class="result-box">
+                    <strong>✅ إذا ظهر:</strong> أخطاء PHP مع مسارات مثل <code>/var/www/html/genmotions/...</code><br>
+                    <strong>✅ التأكيد:</strong> الثغرة موجودة وصحيحة
+                </div>
+                
+                <div class="danger-box">
+                    <strong>❌ إذا ظهر:</strong> صفحة 404 عادية بدون أخطاء<br>
+                    <strong>❌ النفي:</strong> قد تكون الثغرة مصححة
+                </div>
+                
+                <h4>الطريقة 2: باستخدام أدوات المطور</h4>
+                <p><strong>1. اضغط F12</strong> في المتصفح</p>
+                <p><strong>2. اذهب لتبويب Console</strong></p>
+                <p><strong>3. اكتب في العنوان:</strong></p>
+                <div class="code-block">https://genmotions.com/test-error-$(Date.now()).php</div>
+                
+                <div class="warning-box">
+                    <strong>⚠️ النتيجة المتوقعة:</strong><br>
+                    يجب أن ترى شيئاً مثل:<br>
+                    <code>"PHP Warning: require_once(/var/www/html/genmotions/...)"</code><br>
+                    <code>"Warning: include(/var/www/html/genmotions/...)"</code>
+                </div>
+            </div>
+        </div>
+        
+        <!-- الخطوة 2: رؤوس الأمان المفقودة -->
+        <div class="section">
+            <h2 class="section-title">🔍 الخطوة 2: رؤوس الأمان المفقودة</h2>
+            
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>الهدف: التأكد من عدم وجود رؤوس أمان أساسية</h3>
+                
+                <h4>الطريقة 1: باستخدام securityheaders.com (الأسهل)</h4>
+                <p><strong>1. اذهب إلى:</strong></p>
+                <div class="code-block">https://securityheaders.com</div>
+                
+                <p><strong>2. أدخل العنوان:</strong></p>
+                <div class="code-block">genmotions.com</div>
+                
+                <p><strong>3. انظر إلى النتيجة:</strong></p>
+                <div class="result-box">
+                    <strong>✅ إذا كانت:</strong> F أو D أو E (درجات متدنية)<br>
+                    <strong>✅ التأكيد:</strong> رؤوس أمان مفقودة
+                </div>
+                
+                <div class="danger-box">
+                    <strong>❌ إذا كانت:</strong> A أو B (درجات عالية)<br>
+                    <strong>❌ النفي:</strong> الرؤوس موجودة
+                </div>
+                
+                <h4>الطريقة 2: باستخدام أدوات المطور</h4>
+                <p><strong>1. اذهب إلى:</strong> <code>https://genmotions.com</code></p>
+                <p><strong>2. اضغط F12 → Network tab</strong></p>
+                <p><strong>3. انقر على أول طلب (عادة document)</strong></p>
+                <p><strong>4. انظر إلى Headers وابحث عن:</strong></p>
+                <div class="code-block">X-Frame-Options
+Content-Security-Policy
+X-Content-Type-Options
+Referrer-Policy</div>
+                
+                <div class="warning-box">
+                    <strong>⚠️ النتيجة المتوقعة:</strong><br>
+                    يجب <strong>ألا</strong> تجد هذه الرؤوس في الاستجابة
+                </div>
+            </div>
+        </div>
+        
+        <!-- الخطوة 3: حماية ضعيفة للدخول -->
+        <div class="section">
+            <h2 class="section-title">🔍 الخطوة 3: حماية ضعيفة للدخول</h2>
+            
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>الهدف: التأكد من عدم وجود CAPTCHA و Rate Limiting</h3>
+                
+                <h4>فحص صفحة الدخول</h4>
+                <p><strong>1. اذهب إلى:</strong></p>
+                <div class="code-block">https://genmotions.com/login</div>
+                
+                <p><strong>2. انظر إلى الصفحة وابحث عن:</strong></p>
+                <ul style="margin-right: 20px; margin-bottom: 15px;">
+                    <li>كلمة CAPTCHA أو reCAPTCHA</li>
+                    <li>صور تحقق (صورة بها أحرف مشوشة)</li>
+                    <li>أي ذكر لـ "Too many attempts"</li>
+                </ul>
+                
+                <p><strong>3. اضغط F12 → Elements tab</strong></p>
+                <p><strong>4. ابحث في الكود (Ctrl+F):</strong></p>
+                <div class="code-block">recaptcha
+captcha
+rate
+limit
+attempts</div>
+                
+                <div class="result-box">
+                    <strong>✅ النتيجة المتوقعة:</strong><br>
+                    • نموذج بسيط: email + password فقط<br>
+                    • لا CAPTCHA مرئية<br>
+                    • لا رسائل عن Rate Limiting
+                </div>
+            </div>
+        </div>
+        
+        <!-- الخطوة 4: الملفات المكشوفة -->
+        <div class="section">
+            <h2 class="section-title">🔍 الخطوة 4: الملفات المكشوفة</h2>
+            
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>الهدف: التأكد من إمكانية الوصول لملفات حساسة</h3>
+                
+                <h4>محاولة الوصول لملفات معروفة</h4>
+                <p><strong>1. جرب الوصول لـ README.md:</strong></p>
+                <div class="code-block">https://genmotions.com/README.md</div>
+                
+                <div class="result-box">
+                    <strong>✅ إذا ظهر:</strong> محتوى الملف<br>
+                    <strong>✅ التأكيد:</strong> الملف مكشوف
+                </div>
+                
+                <div class="danger-box">
+                    <strong>❌ إذا ظهر:</strong> 403 أو 404<br>
+                    <strong>❌ النفي:</strong> الملف محمي
+                </div>
+                
+                <p><strong>2. جرب ملفات أخرى:</strong></p>
+                <div class="code-block">https://genmotions.com/composer.json
+https://genmotions.com/CHANGELOG.txt
+https://genmotions.com/.env.example
+https://genmotions.com/package.json</div>
+                
+                <div class="warning-box">
+                    <strong>⚠️ النتيجة المتوقعة:</strong><br>
+                    قد تجد بعض الملفات مكشوفة (مثل composer.json)<br>
+                    قد تجد ملفات أخرى محمية (403/404)
+                </div>
+            </div>
+        </div>
+        
+        <!-- الخطوة 5: إصدار PHP القديم -->
+        <div class="section">
+            <h2 class="section-title">🔍 الخطوة 5: إصدار PHP القديم</h2>
+            
+            <div class="step-card">
+                <div class="step-number">5</div>
+                <h3>الهدف: التأكد من استخدام PHP 7.4.x</h3>
+                
+                <h4>من خلال الأخطاء المسربة</h4>
+                <p><strong>1. من الخطأ في الخطوة 1، ابحث عن:</strong></p>
+                <div class="code-block">PHP 7.4
+PHP/7.4
+إصدار PHP</div>
+                
+                <p><strong>2. استخدم أدوات المطور:</strong></p>
+                <p><strong>اضغط F12 → Network tab → انقر على أي طلب → انظر إلى Response Headers:</strong></p>
+                <div class="code-block">X-Powered-By: PHP/7.4.x</div>
+                
+                <p><strong>3. جرب رابط خاص:</strong></p>
+                <div class="code-block">https://genmotions.com/index.php?=PHPE9568F36-D428-11d2-A769-00AA001ACF42</div>
+                <p class="tooltip">(هذا قد يظهر شعار PHP مع الإصدار)<span class="tooltiptext">هذا رابط خاص قد يظهر شعار PHP والإصدار في بعض التكوينات</span></p>
+                
+                <div class="warning-box">
+                    <strong>⚠️ النتيجة المتوقعة:</strong><br>
+                    قد ترى في الأخطاء إشارة لـ PHP 7.4<br>
+                    أو في الرؤوس: <code>X-Powered-By: PHP/7.4.x</code>
+                </div>
+            </div>
+        </div>
+        
+        <!-- تفسير النتائج -->
+        <div class="section">
+            <h2 class="section-title">📊 تفسير النتائج</h2>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>إذا تحققت معظم النتائج:</strong>
+                    <div class="result-box" style="margin-top: 10px;">
+                        ✅ التقرير صحيح ومصدق<br>
+                        ✅ الموقع به ثغرات أمنية حقيقية<br>
+                        ✅ تحتاج إلى إصلاحات فورية
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <strong>إذا تحققت بعض النتائج:</strong>
+                    <div class="warning-box" style="margin-top: 10px;">
+                        ⚠️ بعض الثغرات صحيحة<br>
+                        ⚠️可能需要 مزيد فحص<br>
+                        ⚠️ لا يزال هناك مخاطر أمنية
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <strong>إذا لم تتحقق معظم النتائج:</strong>
+                    <div class="danger-box" style="margin-top: 10px;">
+                        ❌ قد تكون الثغرات مصححة<br>
+                        ❌ أو可能需要 فحص أعمق<br>
+                        ❌ أو التقرير يحتاج مراجعة
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- أزرار التنفيذ -->
+        <div class="section" style="text-align: center;">
+            <h2 class="section-title">🚀 ابدأ التحقق الآن</h2>
+            
+            <div style="margin: 30px 0;">
+                <button class="action-button" onclick="window.open('https://genmotions.com/this-page-does-not-exist-12345.php', '_blank')">
+                    🔍 اختبر تسريب المعلومات
+                </button>
+                
+                <button class="action-button" onclick="window.open('https://securityheaders.com/?q=genmotions.com', '_blank')">
+                    🛡️ فحص رؤوس الأمان
+                </button>
+                
+                <button class="action-button" onclick="window.open('https://genmotions.com/login', '_blank')">
+                    🔐 فحص صفحة الدخول
+                </button>
+                
+                <button class="action-button" onclick="window.open('https://genmotions.com/composer.json', '_blank')">
+                    📁 فحص الملفات المكشوفة
+                </button>
+            </div>
+        </div>
+        
+        <!-- تذييل الدليل -->
+        <div class="footer">
+            <p>🔍 <strong>دليل التحقق العملي - genmotions.com</strong></p>
+            <p>تم إنشاؤه تلقائياً بواسطة OpenClaw Security Assistant</p>
+            <p>التاريخ: 13 أبريل 2026 - الوقت: 20:10 UTC</p>
+            <p>📧 للأغراض الأمنية والتعليمية فقط</p>
+            <p style="margin-top: 20px; font-size: 12px; color: #95a5a6;">
+                <strong>تعليمات:</strong> اضغط زر "طباعة الدليل" لتحويل إلى PDF أو حفظ للرجوع إليه لاحقاً
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // إضافة تاريخ ووقت التحديث
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('ar-EG');
+            
+            const timestamp = document.createElement('p');
+            timestamp.style.textAlign = 'center';
+            timestamp.style.color = '#7f8c8d';
+            timestamp.style.fontSize = '12px';
+            timestamp.style.marginTop = '10px';
+            timestamp.textContent = `🕒 تم تحديث الدليل: ${dateStr} الساعة ${timeStr}`;
+            
+            document.querySelector('.footer').appendChild(timestamp);
+            
+            // إضافة تأثيرات للبطاقات
+            const cards = document.querySelectorAll('.step-card, .info-item');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+        
+        // تحسين الطباعة
+        window.addEventListener('beforeprint', function() {
+            document.querySelectorAll('.print-btn, .action-button').forEach(btn => {
+                btn.style.display = 'none';
+            });
+        });
+        
+        // إضافة رسالة تأكيد عند النقر على الأزرار
+        document.querySelectorAll('.action-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const originalText = this.innerHTML;
+                this.innerHTML = '⏳ جاري التحميل...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

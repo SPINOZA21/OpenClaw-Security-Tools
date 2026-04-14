@@ -1,0 +1,32 @@
+# تعليمات إضافة كوكيز GAESA إلى متصفح Brave
+
+## الخطوة 1: افتح موقع viewrender.com
+1. افتح متصفح Brave
+2. اذهب إلى: https://viewrender.com
+
+## الخطوة 2: افتح أدوات المطور
+1. اضغط على `F12` أو `Ctrl+Shift+I` (Windows/Linux) أو `Cmd+Option+I` (Mac)
+2. انتقل إلى علامة التبويب "Application" أو "التطبيقات"
+
+## الخطوة 3: أضف الكوكيز
+1. في القائمة الجانبية اليسرى، انقر على "Cookies" ثم انقر على الموقع https://viewrender.com
+2. في الجانب الأيمن، انقر على زر "+" لإضافة كوكي جديد
+3. أدخل البيانات التالية:
+   - **Name**: GAESA
+   - **Value**: Cp4BMDA4YzE1ZmYwODZmM2QyOGQ2NDIxODk3YzViYTM2ZDU2ODZlNTZiOWU1ZmE1OTYxNTdjNWJiN2YzYzkwZTY2OTYzZGI3YjA1ZWNmZGM5NDBjZmQ2NjdkMGMwZGZiYTMyMWFkMTE1ZTIxNTNmMGVkZGUzMDI1YzVhMzFlYjFlYzBkMDk5OGQ4MWMwZTUyNmI5NzE3NmI0OGEwYjVmMTQQleDJvNgz
+   - **Domain**: .viewrender.com
+   - **Path**: /
+   - **Expires**: يمكنك اختيار "Session" أو تحديد تاريخ مستقبلي
+   - **HttpOnly**: غير محدد
+   - **Secure**: محدد (✓)
+   - **SameSite**: Lax
+
+## الخطوة 4: تحقق من العملية
+1. أعد تحميل الصفحة (F5)
+2. تحقق مما إذا تم تسجيل الدخول تلقائياً
+
+## ملاحظات هامة:
+- تأكد من أنك في الصفحة الصحيحة (https://viewrender.com) قبل إضافة الكوكيز
+- الكوكيز حساسة - لا تشاركها مع أي شخص
+- إذا لم تعمل، جرب مسح الكوكيز الحالية وإعادة المحاولة
+- يمكنك أيضاً استخدام إضافات مثل "EditThisCookie" لإدارة الكوكيز بسهولة أكبر

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>n8n Status</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+        }
+        .link {
+            display: block;
+            padding: 15px;
+            background: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            margin: 20px 0;
+            transition: background 0.3s;
+        }
+        .link:hover {
+            background: #0b7dda;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .credentials {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        code {
+            background: #f1f1f1;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .auto-refresh {
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+    <script>
+        // Auto-refresh tunnel every 5 minutes
+        setTimeout(function() {
+            window.location.reload();
+        }, 300000);
+        
+        // Check n8n status
+        function checkStatus() {
+            fetch('http://localhost:5678/healthz')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('status').innerHTML = 
+                        data.status === 'ok' ? '✅ Running' : '❌ Not running';
+                })
+                .catch(error => {
+                    document.getElementById('status').innerHTML = '❌ Cannot connect';
+                });
+        }
+        
+        // Check on load
+        window.onload = checkStatus;
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>n8n Status Dashboard</h1>
+        
+        <div class="status">
+            <strong>Current Status:</strong> <span id="status">Checking...</span>
+        </div>
+        
+        <div class="info">
+            <h3>📊 n8n Information</h3>
+            <p><strong>Local URL:</strong> <code>http://localhost:5678</code></p>
+            <p><strong>Installed Version:</strong> 2.15.1</p>
+            <p><strong>Installation Path:</strong> <code>/home/node/.openclaw/workspace</code></p>
+        </div>
+        
+        <div class="credentials">
+            <h3>🔑 Login Credentials</h3>
+            <p><strong>Email:</strong> <code>spnzlua@gmail.com</code></p>
+            <p><strong>Password:</strong> <code>Balhous2016@@</code></p>
+            <p><strong>Role:</strong> Owner (Full access)</p>
+        </div>
+        
+        <h2>🌐 Public Access</h2>
+        <p>Click the link below to access n8n from anywhere:</p>
+        
+        <a href="https://paper-portland-grass-responses.trycloudflare.com" class="link" target="_blank">
+            🔗 Access n8n: https://paper-portland-grass-responses.trycloudflare.com
+        </a>
+        
+        <div class="info">
+            <h3>⚠️ Important Notes</h3>
+            <ul>
+                <li>This tunnel is temporary and may expire</li>
+                <li>For permanent access, set up Cloudflare Tunnel on your host machine</li>
+                <li>n8n is running inside a Docker container</li>
+                <li>Auto-refresh every 5 minutes to check for new tunnel URLs</li>
+            </ul>
+        </div>
+        
+        <div class="auto-refresh">
+            Page will auto-refresh in 5 minutes to update tunnel status
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+{
+  "name": "Bug Bounty Scanner - Basic",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{$json.target || 'https://example.com'}}",
+        "sendHeaders": true,
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "initial-scan",
+      "name": "Initial Scan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [450, 250]
+    },
+    {
+      "parameters": {
+        "url": "={{$json.target || 'https://example.com'}}/.git/HEAD",
+        "options": {
+          "timeout": 5000,
+          "ignoreResponseCode": true
+        }
+      },
+      "id": "check-git",
+      "name": "Check .git Exposure",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [450, 400]
+    },
+    {
+      "parameters": {
+        "url": "={{$json.target || 'https://example.com'}}/robots.txt",
+        "options": {
+          "timeout": 5000,
+          "ignoreResponseCode": true
+        }
+      },
+      "id": "check-robots",
+      "name": "Check robots.txt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [450, 550]
+    },
+    {
+      "parameters": {
+        "jsCode": "// جمع وتحليل النتائج\nconst target = $input.all()[0].json.url;\nconst initialScan = $input.all()[0].json;\nconst gitCheck = $input.all()[1].json;\nconst robotsCheck = $input.all()[2].json;\n\n// تحليل النتائج\nconst findings = [];\nconst vulnerabilities = [];\n\n// 1. فحص .git exposure\nif (gitCheck.statusCode === 200) {\n  vulnerabilities.push({\n    severity: 'HIGH',\n    title: '.git Directory Exposed',\n    description: 'Git directory is accessible publicly',\n    impact: 'Source code disclosure, secrets exposure',\n    remediation: 'Restrict access to .git directory'\n  });\n  findings.push('❌ .git directory exposed');\n} else {\n  findings.push('✅ .git directory not exposed');\n}\n\n// 2. فحص robots.txt\nif (robotsCheck.statusCode === 200) {\n  const robotsContent = robotsCheck.body;\n  findings.push(`📄 robots.txt found (${robotsContent.length} chars)`);\n  \n  // تحليل robots.txt للعثور على مسارات مثيرة للاهتمام\n  const interestingPaths = [];\n  const lines = robotsContent.split('\\n');\n  lines.forEach(line => {\n    if (line.toLowerCase().includes('disallow') && line.includes('/')) {\n      interestingPaths.push(line.trim());\n    }\n  });\n  \n  if (interestingPaths.length > 0) {\n    findings.push(`🔍 Interesting paths in robots.txt: ${interestingPaths.join(', ')}`);\n  }\n} else {\n  findings.push('ℹ️ No robots.txt found');\n}\n\n// 3. فحص رؤوس الأمان\nconst headers = initialScan.headers || {};\nconst securityChecks = [\n  { header: 'Strict-Transport-Security', severity: 'MEDIUM', desc: 'Missing HSTS' },\n  { header: 'X-Content-Type-Options', severity: 'LOW', desc: 'Missing X-Content-Type-Options' },\n  { header: 'X-Frame-Options', severity: 'MEDIUM', desc: 'Missing X-Frame-Options' },\n  { header: 'Content-Security-Policy', severity: 'MEDIUM', desc: 'Missing CSP' }\n];\n\nsecurityChecks.forEach(check => {\n  if (!headers[check.header] && !headers[check.header.toLowerCase()]) {\n    findings.push(`⚠️ Missing security header: ${check.header}`);\n    vulnerabilities.push({\n      severity: check.severity,\n      title: `Missing ${check.header}`,\n      description: `Security header ${check.header} is not set`,\n      impact: 'Various security risks',\n      remediation: `Add ${check.header} header with appropriate value`\n    });\n  } else {\n    findings.push(`✅ ${check.header} present`);\n  }\n});\n\n// 4. فحص معلومات الخادم\nconst server = headers['server'] || headers['Server'] || 'Unknown';\nconst poweredBy = headers['x-powered-by'] || headers['X-Powered-By'] || 'Unknown';\n\nfindings.push(`🖥️ Server: ${server}`);\nfindings.push(`⚡ Powered by: ${poweredBy}`);\n\n// 5. فحص HTTPS\nif (!target.startsWith('https://')) {\n  vulnerabilities.push({\n    severity: 'HIGH',\n    title: 'No HTTPS',\n    description: 'Site does not use HTTPS',\n    impact: 'Data interception, MITM attacks',\n    remediation: 'Implement HTTPS with valid certificate'\n  });\n  findings.push('❌ No HTTPS (HTTP only)');\n} else {\n  findings.push('✅ HTTPS enabled');\n}\n\n// إنشاء التقرير النهائي\nconst report = {\n  target: target,\n  scanDate: new Date().toISOString(),\n  scanType: 'Bug Bounty Initial Scan',\n  findings: findings,\n  vulnerabilities: vulnerabilities,\n  summary: {\n    totalFindings: findings.length,\n    totalVulnerabilities: vulnerabilities.length,\n    highSeverity: vulnerabilities.filter(v => v.severity === 'HIGH').length,\n    mediumSeverity: vulnerabilities.filter(v => v.severity === 'MEDIUM').length,\n    lowSeverity: vulnerabilities.filter(v => v.severity === 'LOW').length\n  },\n  recommendations: [\n    'Run full subdomain enumeration',\n    'Check for open ports',\n    'Test for common web vulnerabilities (SQLi, XSS)',\n    'Review API endpoints',\n    'Check for information disclosure'\n  ]\n};\n\nconsole.log('🐛 Bug Bounty Scan Report:', report);\n\nreturn [{json: report}];"
+      },
+      "id": "analyzer",
+      "name": "Bug Bounty Analyzer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "fileName": "={{'bugbounty_' + $json.target.replace(/[^a-zA-Z0-9]/g, '_') + '_' + new Date().toISOString().split('T')[0] + '.json'}}",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "id": "save-report",
+      "name": "Save Report",
+      "type": "n8n-nodes-base.writeFile",
+      "typeVersion": 1,
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Initial Scan",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check .git Exposure",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check robots.txt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initial Scan": {
+      "main": [
+        [
+          {
+            "node": "Bug Bounty Analyzer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check .git Exposure": {
+      "main": [
+        [
+          {
+            "node": "Bug Bounty Analyzer",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Check robots.txt": {
+      "main": [
+        [
+          {
+            "node": "Bug Bounty Analyzer",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Bug Bounty Analyzer": {
+      "main": [
+        [
+          {
+            "node": "Save Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "staticData": null,
+  "tags": ["bug-bounty", "security", "scan", "pentest"],
+  "pinData": {}
+}

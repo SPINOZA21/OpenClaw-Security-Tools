@@ -1,0 +1,4 @@
+# مثال لمواقع للمسح
+example.com
+google.com
+github.com

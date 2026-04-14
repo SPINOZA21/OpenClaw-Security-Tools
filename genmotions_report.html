@@ -1,0 +1,86 @@
+ 3: هجوم Brute Force</strong>
+                    <p>تخمين كلمات المرور بدون قيود Rate Limiting</p>
+                </div>
+                <div class="info-item">
+                    <strong>سيناريو 4: هجوم XSS</strong>
+                    <p>حقن سكريبتات ضارة بسبب عدم وجود CSP</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- التقييم النهائي -->
+        <div class="section">
+            <h2 class="section-title">🎯 التقييم النهائي</h2>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>نقاط القوة:</strong>
+                    <span>2/10 ⭐⭐☆☆☆☆☆☆☆☆</span>
+                </div>
+                <div class="info-item">
+                    <strong>نقاط الضعف:</strong>
+                    <span>8/10 ⭐⭐⭐⭐⭐⭐⭐⭐☆☆</span>
+                </div>
+                <div class="info-item">
+                    <strong>مستوى الخطورة:</strong>
+                    <span class="critical">عالي جداً</span>
+                </div>
+                <div class="info-item">
+                    <strong>تقييم الأمان:</strong>
+                    <span>4/10 ⭐⭐⭐⭐☆☆☆☆☆☆</span>
+                </div>
+            </div>
+            
+            <div class="recommendation">
+                <strong>📢 الخلاصة:</strong>
+                <p>genmotions.com يعاني من مشاكل أمنية حرجة تتطلب تدخلاً فورياً. المعلومات المسربة تعطي المهاجمين خريطة كاملة للنظام وتسهل هجمات الاختراق.</p>
+            </div>
+        </div>
+        
+        <!-- تذييل التقرير -->
+        <div class="footer">
+            <p>🔒 <strong>تقرير فحص أمني - genmotions.com</strong></p>
+            <p>تم إنشاؤه تلقائياً بواسطة OpenClaw Security Assistant</p>
+            <p>التاريخ: 13 أبريل 2026 - الوقت: 19:57 UTC</p>
+            <p>📧 للأغراض الأمنية والتعليمية فقط</p>
+            <p style="margin-top: 20px; font-size: 12px; color: #95a5a6;">
+                <strong>تعليمات الطباعة:</strong> اضغط زر "طباعة التقرير" أعلاه أو استخدم Ctrl+P لحفظ كـ PDF
+            </p>
+        </div>
+        
+        <!-- زر الطباعة مرة أخرى -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="print-btn" onclick="window.print()">🖨️ طباعة التقرير / حفظ كـ PDF</button>
+        </div>
+    </div>
+
+    <script>
+        // إضافة تاريخ ووقت التحديث
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('ar-EG');
+            
+            const timestamp = document.createElement('p');
+            timestamp.style.textAlign = 'center';
+            timestamp.style.color = '#7f8c8d';
+            timestamp.style.fontSize = '12px';
+            timestamp.style.marginTop = '10px';
+            timestamp.textContent = `🕒 تم تحديث التقرير: ${dateStr} الساعة ${timeStr}`;
+            
+            document.querySelector('.footer').appendChild(timestamp);
+        });
+        
+        // تحسين الطباعة
+        window.addEventListener('beforeprint', function() {
+            document.querySelectorAll('.print-btn').forEach(btn => {
+                btn.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
